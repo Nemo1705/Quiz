@@ -130,86 +130,138 @@ form{display:grid;gap:12px}
 .buzz:disabled{background:#4a3a86;box-shadow:0 10px 0 #2a1f55;color:#ffffff88;font-size:clamp(22px,6vw,32px)}
 .bzw{flex:1;display:grid;place-items:center}.bzw .buzz{width:min(40vw,40vh,240px)}
 </style>
+<style>
+.jb{display:grid;gap:8px}
+.jh{background:var(--b);border-radius:10px;padding:8px 4px;text-align:center;font-weight:800;font-size:clamp(10px,1.4vw,20px);line-height:1.1;display:grid;place-items:center;min-height:3.2em;hyphens:auto;overflow-wrap:anywhere}
+.jt{background:var(--card);border-radius:10px;min-height:clamp(40px,8vh,86px);display:grid;place-items:center;font-weight:900;font-size:clamp(15px,2.6vw,40px);color:var(--acc);padding:0;box-shadow:0 4px 0 #0005}
+button.jt:hover,button.jt:focus-visible{background:#3a2588}
+.jt.u{background:#ffffff0a;box-shadow:none}
+.pq{background:#fff;color:#1a0e42;border-radius:14px;padding:12px;font-weight:800;text-align:center;line-height:1.25}
+.pq span{display:block;font-size:13px;color:#5b4b9a}
+
+.avs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.avs button{font-size:30px;min-height:56px;padding:4px;background:#ffffff14;border-radius:14px;font-weight:400}
+.avs button[aria-pressed=true]{background:var(--acc);outline:3px solid #fff}
+.score{gap:12px}.me-av{font-size:44px;line-height:1}
+</style>
 <script>
 {
 /* ---------- Fragen: [Kategorie, Frage, richtig, falsch, falsch, falsch] ---------- */
 const Q=[
-["Geografie","Was ist die Hauptstadt von Australien?","Canberra","Sydney","Melbourne","Perth"],
-["Geografie","Welcher ist der längste Fluss Europas?","Wolga","Donau","Rhein","Dnepr"],
-["Geografie","Wie viele Bundesländer hat Deutschland?","16","14","15","18"],
-["Geografie","Wie heißt der höchste Berg Deutschlands?","Zugspitze","Watzmann","Feldberg","Brocken"],
-["Geografie","Was ist die Hauptstadt von Kanada?","Ottawa","Toronto","Vancouver","Montreal"],
-["Geografie","Auf welchem Kontinent liegt Ägypten?","Afrika","Asien","Europa","Ozeanien"],
-["Geografie","Welcher ist der größte Ozean der Erde?","Pazifik","Atlantik","Indischer Ozean","Arktischer Ozean"],
-["Geografie","Welche Stadt liegt an der Elbe?","Dresden","München","Köln","Stuttgart"],
-["Geografie","Welcher ist der kleinste Staat der Welt?","Vatikanstadt","Monaco","San Marino","Liechtenstein"],
-["Geografie","In welchem Land steht der Eiffelturm?","Frankreich","Belgien","Italien","Spanien"],
-["Wissenschaft","Welches chemische Symbol hat Gold?","Au","Ag","Go","Gd"],
-["Wissenschaft","Wie viele Planeten hat unser Sonnensystem?","8","9","7","10"],
-["Wissenschaft","Welcher Planet ist der Sonne am nächsten?","Merkur","Venus","Mars","Erde"],
-["Wissenschaft","Wie viele Knochen hat ein erwachsener Mensch ungefähr?","206","180","250","312"],
-["Wissenschaft","Bei wie viel °C kocht Wasser auf Meereshöhe?","100","90","110","120"],
-["Wissenschaft","Welches Gas nehmen Pflanzen für die Photosynthese auf?","Kohlendioxid","Sauerstoff","Stickstoff","Helium"],
-["Wissenschaft","Was misst man in Hertz?","Frequenz","Lautstärke","Spannung","Gewicht"],
-["Wissenschaft","Was ist das härteste natürliche Material?","Diamant","Granit","Stahl","Quarz"],
-["Wissenschaft","Was ist das größte Organ des Menschen?","Haut","Leber","Lunge","Gehirn"],
-["Wissenschaft","Wie schnell ist Licht ungefähr?","300.000 km/s","30.000 km/s","3.000 km/s","3 Mio. km/s"],
-["Wissenschaft","Welches Metall ist bei Raumtemperatur flüssig?","Quecksilber","Blei","Zinn","Aluminium"],
-["Geschichte","In welchem Jahr fiel die Berliner Mauer?","1989","1990","1987","1991"],
-["Geschichte","Wer war der erste Bundeskanzler der BRD?","Konrad Adenauer","Willy Brandt","Helmut Kohl","Ludwig Erhard"],
-["Geschichte","In welchem Jahr landeten Menschen zum ersten Mal auf dem Mond?","1969","1965","1972","1961"],
-["Geschichte","In welchem Jahr wurde Deutschland wiedervereinigt?","1990","1989","1991","1992"],
-["Geschichte","Wer baute die Pyramiden von Gizeh?","Die alten Ägypter","Die Römer","Die Griechen","Die Maya"],
-["Geschichte","Wer segelte 1492 im Auftrag Spaniens nach Amerika?","Christoph Kolumbus","Vasco da Gama","Ferdinand Magellan","Marco Polo"],
-["Geschichte","In welchem Jahr begann der Erste Weltkrieg?","1914","1918","1912","1939"],
-["Geschichte","Wer war die erste Bundeskanzlerin Deutschlands?","Angela Merkel","Ursula von der Leyen","Annalena Baerbock","Andrea Nahles"],
-["Geschichte","Welche Stadt war vor Berlin Regierungssitz der BRD?","Bonn","Frankfurt am Main","Köln","Hamburg"],
-["Sport","Wie viele Spieler einer Fußballmannschaft stehen auf dem Feld?","11","10","12","9"],
-["Sport","Wie oft wurden die deutschen Herren Fußball-Weltmeister?","4","3","5","2"],
-["Sport","Wie lang ist ein Marathon?","42,195 km","40 km","41,5 km","45 km"],
-["Sport","Wie viele Punkte bringt ein Touchdown im American Football?","6","7","3","5"],
-["Sport","Wie viele Ringe hat das olympische Symbol?","5","4","6","7"],
-["Sport","In welcher Sportart gewinnt man den Stanley Cup?","Eishockey","Basketball","Baseball","Golf"],
-["Sport","Wie hoch hängt ein Basketballkorb?","3,05 m","2,80 m","3,30 m","3,50 m"],
-["Sport","Wie viele Felder hat ein Schachbrett?","64","81","49","100"],
-["Sport","Welches Grand-Slam-Turnier wird auf Rasen gespielt?","Wimbledon","French Open","US Open","Australian Open"],
-["Sport","Welche Farbe hat das Trikot des Führenden der Tour de France?","Gelb","Grün","Rot","Weiß"],
-["Essen","Aus welchem Land kommt Sushi?","Japan","China","Korea","Thailand"],
-["Essen","Was ist die Hauptzutat von Guacamole?","Avocado","Gurke","Erbse","Limette"],
-["Essen","Welche Nuss steckt in Nutella?","Haselnuss","Mandel","Walnuss","Erdnuss"],
-["Essen","Woraus wird Tofu hergestellt?","Sojabohnen","Reis","Kichererbsen","Weizen"],
-["Essen","Aus welcher Stadt stammt die Pizza Margherita?","Neapel","Rom","Mailand","Venedig"],
-["Essen","Welches Gewürz ist nach Gewicht das teuerste?","Safran","Vanille","Zimt","Kardamom"],
-["Essen","Woraus wird Popcorn gemacht?","Mais","Reis","Weizen","Hafer"],
-["Essen","Welches Obst ist botanisch eine Beere?","Banane","Erdbeere","Himbeere","Kirsche"],
-["Essen","Was ist Mozzarella?","Ein Käse","Eine Wurst","Eine Nudelsorte","Eine Soße"],
-["Tiere","Welches ist das schnellste Landtier?","Gepard","Löwe","Antilope","Windhund"],
-["Tiere","Wie viele Beine hat eine Spinne?","8","6","10","12"],
-["Tiere","Welches ist das größte Tier der Welt?","Blauwal","Afrikanischer Elefant","Pottwal","Walhai"],
-["Tiere","Welches dieser Säugetiere kann richtig fliegen?","Fledermaus","Gleitbeutler","Flughörnchen","Pinguin"],
-["Tiere","Wie nennt man ein junges Pferd?","Fohlen","Kalb","Lamm","Ferkel"],
-["Tiere","Wie viele Herzen hat ein Oktopus?","3","1","2","8"],
-["Tiere","Welches Tier ist das Wappentier Deutschlands?","Adler","Löwe","Bär","Hirsch"],
-["Tiere","Was frisst ein Großer Panda hauptsächlich?","Bambus","Fisch","Eukalyptus","Beeren"],
-["Tiere","Wie heißt die männliche Honigbiene?","Drohne","Arbeiterin","Königin","Hummel"],
-["Tiere","Welches Tier hält Winterschlaf?","Igel","Fuchs","Reh","Wildschwein"],
-["Fun","Wie viele Tasten hat ein normales Klavier?","88","76","92","64"],
-["Fun","Welche Farbe entsteht aus Blau und Gelb?","Grün","Lila","Orange","Braun"],
-["Fun","Aus welchem Land kommt die Band ABBA?","Schweden","Norwegen","Dänemark","Finnland"],
-["Fun","Welches Instrument hat normalerweise 6 Saiten?","Gitarre","Geige","Cello","Kontrabass"],
-["Fun","In welchem Spiel baut man in einer Welt aus Blöcken?","Minecraft","Fortnite","Tetris","FIFA"],
-["Fun","Wie heißt der Held in „The Legend of Zelda“?","Link","Zelda","Ganon","Mario"],
-["Fun","Welche App hat einen Geist im Logo?","Snapchat","TikTok","Instagram","Discord"],
-["Fun","Wie viele Seiten hat ein normaler Spielwürfel?","6","8","4","12"],
-["Allgemein","Wie viele Tage hat ein Schaltjahr?","366","365","364","367"],
-["Allgemein","Wie viele Minuten hat ein Tag?","1440","1240","1600","960"],
-["Allgemein","Welche Währung hat die Schweiz?","Franken","Euro","Krone","Gulden"],
-["Allgemein","Wofür steht „WWW“?","World Wide Web","World Wide Website","Web World Wide","Wide World Web"],
-["Allgemein","Wie viele Zähne hat ein Erwachsener mit Weisheitszähnen?","32","28","30","36"],
-["Allgemein","Was ist die Wurzel aus 144?","12","14","11","16"],
-["Allgemein","Wie viele Nullen hat eine Million?","6","5","7","9"],
-["Allgemein","Wie viele Sekunden hat eine Stunde?","3600","6000","360","1200"],
-["Allgemein","Welche Farbe hat ein Saphir meistens?","Blau","Grün","Rot","Gelb"]
+["Gen Z",1,"Was bedeutet „cringe“?","peinlich","cool","lecker","müde"],
+["Gen Z",2,"Was bedeutet „sus“?","verdächtig","süß","super","sauer"],
+["Gen Z",3,"Was heißt „no cap“?","kein Witz, ernsthaft","ohne Mütze","kein Geld","keine Zeit"],
+["Gen Z",3,"Was bedeutet „lowkey“?","ein bisschen, heimlich","sehr laut","auf keinen Fall","total offen"],
+["Gen Z",4,"Was meint man mit „Rizz“?","Flirt-Talent, Charme","Reichtum","Rache","Rhythmus"],
+["Gen Z",5,"Was war das Jugendwort des Jahres 2023?","goofy","Aura","lost","cringe"],
+["Gen Z",5,"Was war das Jugendwort des Jahres 2024?","Aura","goofy","Talahon","Slay"],
+["Emojis",1,"Was meint man mit 🔥 im Chat?","richtig gut, krass","es brennt wirklich","mir ist heiß","ich bin wütend"],
+["Emojis",2,"Was meint man meistens mit 💀 im Chat?","ich lach mich tot","ich bin traurig","es ist gruselig","Halloween"],
+["Emojis",3,"Wofür steht die Ziege 🐐?","der Größte aller Zeiten","stur sein","Bauernhof","Käse"],
+["Emojis",4,"Was meint man mit der Kappe 🧢?","das ist gelogen","Sommer","Baseball","ich gehe raus"],
+["Emojis",5,"Was meint man mit 👀 im Gruppenchat?","neugierig, da passiert was","ich bin müde","ich habe Augenschmerzen","ich bin blind"],
+["Social Media",1,"Welche App hat einen Geist im Logo?","Snapchat","TikTok","Instagram","Discord"],
+["Social Media",2,"Wie heißen die Kurzvideos auf Instagram?","Reels","Shorts","Fleets","Vines"],
+["Social Media",3,"Zu welchem Konzern gehört Instagram?","Meta","Google","Microsoft","ByteDance"],
+["Social Media",4,"Welche Firma steckt hinter TikTok?","ByteDance","Tencent","Alibaba","Meta"],
+["Social Media",5,"Welchem Konzern gehört Twitch?","Amazon","Google","Meta","Microsoft"],
+["Games",1,"Welchen Typ hat Pikachu?","Elektro","Feuer","Wasser","Pflanze"],
+["Games",2,"Wie heißen die Verräter in „Among Us“?","Impostor","Crewmate","Sniper","Ghost"],
+["Games",2,"Welche Firma hat Fortnite entwickelt?","Epic Games","Riot Games","Valve","Blizzard"],
+["Games",3,"Wie viele Spieler starten in einer normalen Fortnite-Battle-Royale-Runde?","100","50","64","150"],
+["Games",4,"Welches Studio macht die GTA-Spiele?","Rockstar Games","Ubisoft","EA","Epic Games"],
+["Games",5,"Aus welchem Land stammt Tetris?","Sowjetunion","Japan","USA","Deutschland"],
+["Games",5,"Welche Firma steckt hinter League of Legends und Valorant?","Riot Games","Blizzard","Valve","Epic Games"],
+["Minecraft",1,"Welches grüne Monster explodiert in Minecraft?","Creeper","Zombie","Enderman","Skelett"],
+["Minecraft",2,"Woraus baut man ein Netherportal?","Obsidian","Bruchstein","Diamant","Glas"],
+["Minecraft",3,"Wie heißt der Boss im End?","Enderdrache","Wither","Warden","Ghast"],
+["Minecraft",4,"Wie viele Blöcke passen normalerweise in einen Stack?","64","32","99","100"],
+["Minecraft",5,"Welches Erz kann man mit einer Steinspitzhacke NICHT abbauen?","Diamant","Kohle","Kupfer","Lapislazuli"],
+["Deutschrap",1,"Aus welcher Stadt kommt die 187 Strassenbande?","Hamburg","Berlin","Frankfurt","Köln"],
+["Deutschrap",2,"Aus welcher Stadt kommt Ufo361?","Berlin","Hamburg","München","Frankfurt"],
+["Deutschrap",2,"Mit wem machte Bonez MC das Album „Palmen aus Plastik“?","RAF Camora","Capital Bra","Gzuz","Luciano"],
+["Deutschrap",3,"Wer hatte 2019 den Hit „Roller“?","Apache 207","Luciano","Ufo361","Pashanim"],
+["Deutschrap",3,"Wer rappt „Cherry Lady“?","Capital Bra","Apache 207","Shirin David","Ufo361"],
+["Deutschrap",4,"Wer rappt „Bauch Beine Po“?","Shirin David","Loredana","Juju","Nura"],
+["Deutschrap",4,"Wer rappt „Sommergewitter“?","Pashanim","Luciano","Ufo361","Capital Bra"],
+["Deutschrap",5,"Wofür steht „JBG“ bei Kollegah und Farid Bang?","Jung, brutal, gutaussehend","Jeder bleibt ganz","Junge Bosse Gang","Jetzt bin ich groß"],
+["Musik",1,"Wer singt „Shake It Off“?","Taylor Swift","Ariana Grande","Billie Eilish","Dua Lipa"],
+["Musik",2,"Aus welchem Land kommt die Band BTS?","Südkorea","Japan","China","Thailand"],
+["Musik",3,"Wer singt „Blinding Lights“?","The Weeknd","Drake","Post Malone","Harry Styles"],
+["Musik",4,"Woher kommt Bad Bunny?","Puerto Rico","Mexiko","Spanien","Kolumbien"],
+["Musik",5,"Welcher Rapper heißt eigentlich Marshall Mathers?","Eminem","50 Cent","Dr. Dre","Snoop Dogg"],
+["Memes",1,"Welche Farbe hat der Meme-Frosch Pepe?","Grün","Blau","Gelb","Rot"],
+["Memes",2,"Welcher Song steckt hinter einem „Rickroll“?","Never Gonna Give You Up","Gangnam Style","Despacito","Baby Shark"],
+["Memes",3,"Welche Hunderasse ist der „Doge“?","Shiba Inu","Husky","Corgi","Mops"],
+["Memes",4,"Wofür steht „GOAT“?","Greatest of All Time","Good on all Tracks","Game Over At Ten","Go Out And Try"],
+["Memes",5,"Wofür steht „NPC“?","Non-Player Character","New Player Club","No Problem Chief","Next Play Coming"],
+["Fußball",1,"Wie viele Spieler einer Mannschaft stehen auf dem Feld?","11","10","12","9"],
+["Fußball",2,"Welcher Verein spielt in der Allianz Arena?","FC Bayern München","Borussia Dortmund","Schalke 04","RB Leipzig"],
+["Fußball",3,"Aus welchem Land kommt Cristiano Ronaldo?","Portugal","Spanien","Brasilien","Argentinien"],
+["Fußball",4,"Wie oft wurden die deutschen Herren Weltmeister?","4","3","5","2"],
+["Fußball",5,"Wer gewann die WM 2022?","Argentinien","Frankreich","Kroatien","Brasilien"],
+["YouTube & Twitch",1,"Wie heißt MrBeast mit Vornamen?","Jimmy","Logan","Felix","Jake"],
+["YouTube & Twitch",2,"Welcher YouTuber heißt eigentlich Felix Kjellberg?","PewDiePie","MrBeast","Markiplier","Ninja"],
+["YouTube & Twitch",3,"Mit welchem Spiel wurde der Streamer Ninja berühmt?","Fortnite","Minecraft","League of Legends","FIFA"],
+["YouTube & Twitch",4,"Auf welcher Plattform verschickt man „Bits“?","Twitch","YouTube","TikTok","Instagram"],
+["YouTube & Twitch",5,"In welchem Jahr wurde YouTube gegründet?","2005","2008","2003","2010"],
+["Filme & Serien",1,"Wie heißt der Zauberschüler mit der Blitznarbe?","Harry Potter","Ron Weasley","Draco Malfoy","Neville Longbottom"],
+["Filme & Serien",2,"In welcher Serie gibt es die „Upside Down“-Welt?","Stranger Things","Wednesday","Dark","Squid Game"],
+["Filme & Serien",3,"Aus welchem Land kommt „Squid Game“?","Südkorea","Japan","China","Thailand"],
+["Filme & Serien",4,"Wie heißt Spider-Man mit echtem Namen?","Peter Parker","Bruce Wayne","Tony Stark","Clark Kent"],
+["Filme & Serien",5,"Wer spielt Wednesday in der Netflix-Serie?","Jenna Ortega","Millie Bobby Brown","Zendaya","Emma Myers"],
+["Handy & Tech",1,"Welche Firma macht das iPhone?","Apple","Samsung","Google","Huawei"],
+["Handy & Tech",2,"Wie heißt Apples Sprachassistent?","Siri","Alexa","Cortana","Bixby"],
+["Handy & Tech",3,"Welche Firma macht die Galaxy-Handys?","Samsung","Xiaomi","Sony","Apple"],
+["Handy & Tech",4,"Wie viele Bits hat ein Byte?","8","4","10","16"],
+["Handy & Tech",5,"Wofür steht „WLAN“?","Wireless Local Area Network","World Link Access Net","Wide Line Area Network","Wireless Long Air Node"],
+["Geografie",1,"In welchem Land steht der Eiffelturm?","Frankreich","Belgien","Italien","Spanien"],
+["Geografie",1,"Welcher ist der größte Ozean?","Pazifik","Atlantik","Indischer Ozean","Arktischer Ozean"],
+["Geografie",2,"Wie viele Bundesländer hat Deutschland?","16","14","15","18"],
+["Geografie",2,"Wie heißt der höchste Berg Deutschlands?","Zugspitze","Watzmann","Feldberg","Brocken"],
+["Geografie",3,"Was ist die Hauptstadt von Kanada?","Ottawa","Toronto","Vancouver","Montreal"],
+["Geografie",3,"Welcher ist der kleinste Staat der Welt?","Vatikanstadt","Monaco","San Marino","Liechtenstein"],
+["Geografie",4,"Was ist die Hauptstadt von Australien?","Canberra","Sydney","Melbourne","Perth"],
+["Geografie",5,"Welcher ist der längste Fluss Europas?","Wolga","Donau","Rhein","Dnepr"],
+["Wissenschaft",1,"Wie viele Planeten hat unser Sonnensystem?","8","9","7","10"],
+["Wissenschaft",2,"Welcher Planet ist der Sonne am nächsten?","Merkur","Venus","Mars","Erde"],
+["Wissenschaft",2,"Was ist das größte Organ des Menschen?","Haut","Leber","Lunge","Gehirn"],
+["Wissenschaft",3,"Welches chemische Symbol hat Gold?","Au","Ag","Go","Gd"],
+["Wissenschaft",3,"Was misst man in Hertz?","Frequenz","Lautstärke","Spannung","Gewicht"],
+["Wissenschaft",4,"Wie viele Knochen hat ein erwachsener Mensch ungefähr?","206","180","250","312"],
+["Wissenschaft",4,"Welches Metall ist bei Raumtemperatur flüssig?","Quecksilber","Blei","Zinn","Aluminium"],
+["Wissenschaft",5,"Wie schnell ist Licht ungefähr?","300.000 km/s","30.000 km/s","3.000 km/s","3 Mio. km/s"],
+["Geschichte",1,"Wer baute die Pyramiden von Gizeh?","Die alten Ägypter","Die Römer","Die Griechen","Die Maya"],
+["Geschichte",1,"In welchem Jahr fiel die Berliner Mauer?","1989","1990","1987","1991"],
+["Geschichte",2,"In welchem Jahr landeten Menschen erstmals auf dem Mond?","1969","1965","1972","1961"],
+["Geschichte",2,"Wer segelte 1492 im Auftrag Spaniens nach Amerika?","Christoph Kolumbus","Vasco da Gama","Ferdinand Magellan","Marco Polo"],
+["Geschichte",3,"Wer war der erste Bundeskanzler der BRD?","Konrad Adenauer","Willy Brandt","Helmut Kohl","Ludwig Erhard"],
+["Geschichte",4,"In welchem Jahr begann der Erste Weltkrieg?","1914","1918","1912","1939"],
+["Geschichte",5,"Welche Stadt war vor Berlin Regierungssitz der BRD?","Bonn","Frankfurt am Main","Köln","Hamburg"],
+["Tiere",1,"Wie viele Beine hat eine Spinne?","8","6","10","12"],
+["Tiere",1,"Was frisst ein Großer Panda hauptsächlich?","Bambus","Fisch","Eukalyptus","Beeren"],
+["Tiere",2,"Wie nennt man ein junges Pferd?","Fohlen","Kalb","Lamm","Ferkel"],
+["Tiere",2,"Welches ist das größte Tier der Welt?","Blauwal","Afrikanischer Elefant","Pottwal","Walhai"],
+["Tiere",3,"Welches ist das schnellste Landtier?","Gepard","Löwe","Antilope","Windhund"],
+["Tiere",4,"Wie viele Herzen hat ein Oktopus?","3","1","2","8"],
+["Tiere",5,"Wie heißt die männliche Honigbiene?","Drohne","Arbeiterin","Königin","Hummel"],
+["Essen",1,"Aus welchem Land kommt Sushi?","Japan","China","Korea","Thailand"],
+["Essen",1,"Welche Nuss steckt in Nutella?","Haselnuss","Mandel","Walnuss","Erdnuss"],
+["Essen",2,"Was ist die Hauptzutat von Guacamole?","Avocado","Gurke","Erbse","Limette"],
+["Essen",3,"Aus welcher Stadt stammt die Pizza Margherita?","Neapel","Rom","Mailand","Venedig"],
+["Essen",3,"Woraus wird Tofu hergestellt?","Sojabohnen","Reis","Kichererbsen","Weizen"],
+["Essen",4,"Welches Gewürz ist nach Gewicht das teuerste?","Safran","Vanille","Zimt","Kardamom"],
+["Essen",5,"Welches Obst ist botanisch eine Beere?","Banane","Erdbeere","Himbeere","Kirsche"],
+["Sport",1,"Wie viele Ringe hat das olympische Symbol?","5","4","6","7"],
+["Sport",2,"Wie viele Felder hat ein Schachbrett?","64","81","49","100"],
+["Sport",3,"Wie lang ist ein Marathon?","42,195 km","40 km","41,5 km","45 km"],
+["Sport",4,"In welcher Sportart gewinnt man den Stanley Cup?","Eishockey","Basketball","Baseball","Golf"],
+["Sport",5,"Wie hoch hängt ein Basketballkorb?","3,05 m","2,80 m","3,30 m","3,50 m"],
+["Allgemein",1,"Wie viele Tage hat ein Schaltjahr?","366","365","364","367"],
+["Allgemein",2,"Welche Währung hat die Schweiz?","Franken","Euro","Krone","Gulden"],
+["Allgemein",3,"Wie viele Minuten hat ein Tag?","1440","1240","1600","960"],
+["Allgemein",4,"Wofür steht „WWW“?","World Wide Web","World Wide Website","Web World Wide","Wide World Web"],
+["Allgemein",5,"Was ist die Wurzel aus 144?","12","14","11","16"]
 ];
 const CATS=[...new Set(Q.map(q=>q[0]))];
 const SH=['▲','◆','●','■'];
@@ -228,7 +280,9 @@ const stopTick=()=>{if(tick)cancelAnimationFrame(tick);tick=null};
 const PFX='nemo1705-quizduell-', PIN='2206';
 const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 let pid=null; try{pid=sessionStorage.getItem('qd-pid')}catch{} if(!pid){ pid=Math.random().toString(36).slice(2,12); try{sessionStorage.setItem('qd-pid',pid)}catch{} }
-mem.name=store.get('qd-name')||''; mem.code=store.get('qd-code')||'';
+mem.name=store.get('qd-name')||''; mem.code=store.get('qd-code')||''; mem.av=+(store.get('qd-av')||0)||0;
+const AV=['🦊','🐸','🐼','🦁','🐙','👾','🤖','👻','🐲','🦄','🐧','🐵','🍕','🔥','⚡','👑','💀','😎','🥷','🧠'];
+const avOf=i=>AV[(i|0)%AV.length]||AV[0];
 let wl=null; async function wake(){ try{ wl=await navigator.wakeLock?.request('screen') }catch{} }
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&(H||P)) wake() });
 function openPeer(id){
@@ -249,7 +303,7 @@ function home(){
     <div>
       <div class="logo" aria-hidden="true">${SH.map((s,i)=>`<div class="c${i}">${s}</div>`).join('')}</div>
       <h1 class="title">Quiz-Duell Party</h1>
-      <p class="mut">Fragen auf dem Fernseher, Buzzer und Punkte auf dem Handy. Einer ist dran – liegt er falsch, buzzern die anderen.</p>
+      <p class="mut">Jeopardy-Tafel auf dem Fernseher, Buzzer und Punkte auf dem Handy. Wähl ein Feld – liegst du falsch, buzzern die anderen.</p>
     </div>
     <div class="modes">
       <button class="mode" id="mHost"><i class="c1">📺</i><div><b>Fernseher / Spielleiter</b><span>Mit PIN. Zeigt Code, Fragen und Rangliste.</span></div></button>
@@ -280,8 +334,17 @@ function pinForm(err){
 }
 
 /* ---------- Regeln ---------- */
-const PT={turn:100,steal:75,miss:-25}, BUZZ_S=10, STEAL_S=12;
-const RULES=`<b>So geht’s:</b> Einer ist dran und antwortet (+${PT.turn}). Liegt er falsch, dürfen alle anderen buzzern. Wer zuerst buzzert, darf antworten: richtig +${PT.steal}, falsch ${PT.miss}.`;
+const BUZZ_S=10, STEAL_S=12, PICK_S=25, REV_S=6;
+const RULES=`<b>So geht’s:</b> Wer dran ist, wählt am Handy ein Feld (100–500). Richtig = Punkte. Falsch = alle anderen dürfen buzzern. Richtig gebuzzert = Punkte klauen, falsch = minus die Hälfte. Wer richtig liegt, wählt das nächste Feld.`;
+function makeBoard(cats,n){
+  return shuf(cats).slice(0,n).map(c=>({cat:c,tiles:[1,2,3,4,5].map(l=>{const pool=Q.filter(q=>q[0]===c&&q[1]===l); const q=pool[Math.random()*pool.length|0]; const a=shuf(q.slice(3)); return {v:l*100,used:false,q:{cat:c,q:q[2],a,c:a.indexOf(q[3])}}})}));
+}
+const boardInfo=b=>({cats:b.map(x=>x.cat),used:b.map(x=>x.tiles.map(t=>t.used))});
+function boardHTML(info,clickable,attr){
+  const n=info.cats.length;
+  return `<div class="jb" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${info.cats.map(c=>`<div class="jh">${esc(c)}</div>`).join('')}
+    ${[0,1,2,3,4].map(l=>info.cats.map((c,ci)=>{const u=info.used[ci][l]; return clickable&&!u?`<button class="jt" ${attr} data-c="${ci}" data-l="${l}">${(l+1)*100}</button>`:`<div class="jt ${u?'u':''}">${u?'':(l+1)*100}</div>`}).join('')).join('')}</div>`;
+}
 
 /* ---------- Spielleiter (Fernseher) ---------- */
 let H=null;
@@ -294,11 +357,8 @@ async function hostStart(){
   }
   if(screen!=='host'){ peer?.destroy(); return }
   if(!peer) return netErr('Kein freier Spiel-Code gefunden.');
-  H={peer,code,conns:new Map(),phase:'lobby',players:new Map(),rounds:3,lim:20,cats:CATS.slice(),qs:[],qi:-1,gid:'',order:[],step:0,active:null,turn:null,struck:[],excl:[],end:0,to:null,res:null,wrong:null,iv:null};
-  peer.on('connection',c=>{
-    c.on('data',m=>hostMsg(c,m));
-    c.on('close',()=>hostClose(c)); c.on('error',()=>hostClose(c));
-  });
+  H={peer,code,conns:new Map(),phase:'lobby',players:new Map(),ncat:6,lim:20,cats:CATS.slice(),board:[],cur:null,gid:'',order:[],step:0,active:null,picker:null,struck:[],excl:[],end:0,to:null,res:null,wrong:null,iv:null};
+  peer.on('connection',c=>{ c.on('data',m=>hostMsg(c,m)); c.on('close',()=>hostClose(c)); c.on('error',()=>hostClose(c)) });
   peer.on('disconnected',()=>{ try{peer.reconnect()}catch{} });
   peer.on('error',()=>{});
   H.iv=setInterval(()=>H&&H.phase!=='lobby'&&hostEmit(),1500);
@@ -307,18 +367,19 @@ async function hostStart(){
 const online=()=>[...H.players.values()].filter(p=>p.on);
 const ranked=()=>[...H.players.values()].sort((a,b)=>b.score-a.score);
 const eligible=pe=>{const p=H.players.get(pe); return !!p&&p.on&&!H.excl.includes(pe)};
-const nm=pe=>H.players.get(pe)?.name||'?';
+const nm=pe=>{const p=H.players.get(pe); return p?avOf(p.av)+' '+p.name:'?'};
 function hostMsg(c,m){
   if(!H||!m||typeof m!=='object') return;
   if(m.t==='hello'){
     const id=String(m.pid||'').replace(/[^a-z0-9]/gi,'').slice(0,20); if(!id) return;
     c.pid=id; const old=H.conns.get(id); if(old&&old!==c){ old.pid=null; try{old.close()}catch{} }
     H.conns.set(id,c);
-    let pl=H.players.get(id); if(!pl){ pl={peer:id,name:'',score:0,on:true}; H.players.set(id,pl) }
-    pl.on=true; pl.name=clean(m.name);
+    let pl=H.players.get(id); if(!pl){ pl={peer:id,name:'',score:0,on:true}; H.players.set(id,pl); if(H.phase!=='lobby') H.order.push(id) }
+    pl.on=true; pl.name=clean(m.name); pl.av=Number.isInteger(m.av)?m.av:0;
     hostEmit(); if(H.phase==='lobby') renderHost(); return;
   }
   const id=c.pid; if(!id) return;
+  if(m.t==='pick'&&H.phase==='board'&&id===H.active&&m.step===H.step) return pick(m.c,m.l);
   if(m.t==='ans'&&(H.phase==='turn'||H.phase==='steal')&&id===H.active&&m.step===H.step&&Number.isInteger(m.a)&&m.a>=0&&m.a<4&&!H.struck.includes(m.a)) return judge(m.a);
   if(m.t==='buzz'&&H.phase==='buzz'&&m.step===H.step&&eligible(id)) return setPhase('steal',id,STEAL_S);
 }
@@ -328,16 +389,18 @@ function hostClose(c){
   if(H.phase==='lobby'){ H.players.delete(id); renderHost(); return hostEmit() }
   const pl=H.players.get(id); if(pl) pl.on=false;
   if((H.phase==='turn'||H.phase==='steal')&&H.active===id) return judge(-1);
+  if(H.phase==='board'&&H.active===id) return nextPick(null);
   hostEmit();
 }
 function hostEmit(){
   if(!H) return;
-  const q=H.qs[H.qi];
-  const d={code:H.code,gid:H.gid,phase:H.phase,qi:H.qi,total:H.qs.length,step:H.step,count:H.players.size,
+  const d={code:H.code,gid:H.gid,phase:H.phase,step:H.step,count:H.players.size,
     active:H.active,activeName:H.active?nm(H.active):'',excl:H.excl,struck:H.struck,
     res:H.res,wrong:H.wrong,left:Math.max(0,H.end-Date.now()),
-    players:ranked().slice(0,40).map(p=>({p:p.peer,n:p.name,s:p.score}))};
-  if(q&&H.phase!=='lobby'&&H.phase!=='end'){ d.cat=q.cat; d.q=q.q; d.a=q.a }
+    players:ranked().slice(0,40).map(p=>({p:p.peer,n:p.name,a:p.av,s:p.score}))};
+  if(H.board.length) d.board=boardInfo(H.board);
+  const q=H.cur?.q;
+  if(q&&['turn','buzz','steal','reveal'].includes(H.phase)){ d.cat=q.cat; d.v=H.cur.v; d.q=q.q; d.a=q.a }
   if(H.phase==='reveal') d.c=q.c;
   for(const c of H.conns.values()) if(c.open) try{c.send(d)}catch{}
 }
@@ -348,38 +411,46 @@ function setPhase(ph,active,secs){
 }
 function onTimeout(){
   if(!H) return;
+  if(H.phase==='board'){ const free=[]; H.board.forEach((b,c)=>b.tiles.forEach((t,l)=>!t.used&&free.push([c,l]))); const f=free[Math.random()*free.length|0]; return f?pick(f[0],f[1]):setPhase('end',null,0) }
   if(H.phase==='turn'||H.phase==='steal') judge(-1);
-  else if(H.phase==='buzz'){ H.res=null; setPhase('reveal',null,7) }
-  else if(H.phase==='reveal') nextQ();
+  else if(H.phase==='buzz'){ H.res=null; setPhase('reveal',null,REV_S) }
+  else if(H.phase==='reveal') nextPick(H.res?.p);
 }
 function startGame(){
   const on=online(); if(!on.length) return;
-  const pool=Q.filter(q=>H.cats.includes(q[0])).length;
-  H.qs=deck(Math.min(H.rounds*on.length,pool),H.cats);
-  H.order=shuf(on.map(p=>p.peer)); H.gid=Math.random().toString(36).slice(2,8); H.qi=-1;
+  H.board=makeBoard(H.cats,Math.min(H.ncat,H.cats.length));
+  H.order=shuf(on.map(p=>p.peer)); H.gid=Math.random().toString(36).slice(2,8); H.picker=null;
   for(const p of H.players.values()) p.score=0;
-  nextQ();
+  nextPick(null);
 }
-function nextQ(){
-  H.qi++; H.struck=[]; H.excl=[]; H.res=null; H.wrong=null;
-  let t=null;
-  if(H.qi<H.qs.length) for(let k=0;k<H.order.length;k++){ const pe=H.order[(H.qi+k)%H.order.length]; if(H.players.get(pe)?.on){t=pe;break} }
-  if(!t){ H.turn=null; return setPhase('end',null,0) }
-  H.turn=t; setPhase('turn',t,H.lim);
+function nextPick(winner){
+  H.cur=null; H.struck=[]; H.excl=[]; H.wrong=null;
+  if(!H.board.some(b=>b.tiles.some(t=>!t.used))) return setPhase('end',null,0);
+  let p=null;
+  if(winner&&H.players.get(winner)?.on) p=winner;
+  else { const i=H.order.indexOf(H.picker); for(let k=1;k<=H.order.length;k++){ const pe=H.order[(i+k+H.order.length)%H.order.length]; if(H.players.get(pe)?.on){p=pe;break} } }
+  if(!p) return setPhase('end',null,0);
+  H.picker=p; H.res=null; setPhase('board',p,PICK_S);
+}
+function pick(c,l){
+  const t=H.board[c]?.tiles[l]; if(!t||t.used) return;
+  t.used=true; H.cur={c,l,v:t.v,q:t.q}; H.struck=[]; H.excl=[]; H.res=null; H.wrong=null;
+  setPhase('turn',H.picker,H.lim);
 }
 function judge(a){
-  const q=H.qs[H.qi], pl=H.players.get(H.active), steal=H.phase==='steal';
-  if(a===q.c){ const g=steal?PT.steal:PT.turn; pl.score+=g; H.res={n:pl.name,p:pl.peer,g,steal}; return setPhase('reveal',null,7) }
+  const q=H.cur.q, v=H.cur.v, pl=H.players.get(H.active), steal=H.phase==='steal';
+  if(a===q.c){ pl.score+=v; H.res={n:avOf(pl.av)+' '+pl.name,p:pl.peer,g:v,steal}; return setPhase('reveal',null,REV_S) }
   if(a>=0) H.struck.push(a);
-  if(steal&&pl) pl.score+=PT.miss;
-  H.excl.push(H.active); H.wrong={n:pl?.name||'?',a,steal,g:steal?PT.miss:0};
+  const g=steal?-v/2:0; if(pl) pl.score+=g;
+  H.excl.push(H.active); H.wrong={n:pl?avOf(pl.av)+' '+pl.name:'?',a,steal,g};
   if(4-H.struck.length>1&&online().some(p=>eligible(p.peer))) setPhase('buzz',null,BUZZ_S);
-  else { H.res=null; setPhase('reveal',null,7) }
+  else { H.res=null; setPhase('reveal',null,REV_S) }
 }
 
+function scoreList(){ return `<div class="board">${ranked().slice(0,8).map((p,i)=>`<div class="row ${p.peer===H.active?'me':''}"><span class="pos">${i+1}</span>${avOf(p.av)} ${esc(p.name)}<span class="pt">${p.score}</span></div>`).join('')}</div>` }
+function hostTimer(tot){ const loop=()=>{const tb=document.getElementById('tb'); if(!tb) return; const left=Math.max(0,H.end-Date.now()); tb.style.width=(left/(tot*10))+'%'; const s=document.getElementById('secs'); if(s) s.textContent=Math.ceil(left/1000)+' s'; tick=requestAnimationFrame(loop)}; loop() }
 function renderHost(){
   stopTick(); if(!H) return;
-  const q=H.qs[H.qi];
   if(H.phase==='lobby'){
     const opt=(id,vals,cur,suf)=>`<div class="opt" id="${id}">${vals.map(v=>`<button data-v="${v}" aria-pressed="${v===cur}">${v}${suf}</button>`).join('')}</div>`;
     const n=H.players.size;
@@ -389,20 +460,20 @@ function renderHost(){
         <p class="mut" style="margin:0">Öffne diese Seite auf dem Handy → <b>Mitspielen</b> → Code:</p>
         <div class="code">${H.code}</div>
         <h3 style="margin:22px 0 12px">${n} Spieler drin</h3>
-        <div class="chips">${n?[...H.players.values()].map(p=>`<span class="chip">${esc(p.name)}</span>`).join(''):'<span class="mut">Warte auf Mitspieler…</span>'}</div>
+        <div class="chips">${n?[...H.players.values()].map(p=>`<span class="chip">${avOf(p.av)} ${esc(p.name)}</span>`).join(''):'<span class="mut">Warte auf Mitspieler…</span>'}</div>
         <p class="note" style="margin-top:20px">${RULES}</p>
       </div>
       <div class="panel">
-        <div class="lbl">Fragen pro Spieler</div>${opt('oN',[2,3,5],H.rounds,'')}
+        <div class="lbl">Kategorien auf der Tafel</div>${opt('oN',[4,5,6],H.ncat,'')}
         <div class="lbl">Zeit zum Antworten</div>${opt('oT',[15,20,30],H.lim,' s')}
-        <div class="lbl">Kategorien</div>
+        <div class="lbl">Welche Kategorien dürfen drankommen? (zufällige Auswahl daraus)</div>
         <div class="opt" id="oC">${CATS.map(c=>`<button data-c="${esc(c)}" aria-pressed="${H.cats.includes(c)}">${esc(c)}</button>`).join('')}</div>
         <button class="btn" id="go" style="width:100%;${n?'':'opacity:.5'}" ${n?'':'disabled'}>Spiel starten ▶</button>
-        <p class="note">Danach läuft alles von allein. OK/Enter auf der Fernbedienung springt weiter. Am besten sind alle im gleichen WLAN.</p>
+        <p class="note">Danach läuft alles von allein. Am besten sind alle im gleichen WLAN.</p>
       </div>
     </div></div>`;
     bk.onclick=home; go.onclick=startGame; bindFull();
-    oN.onclick=e=>{const v=+e.target.dataset.v; if(v){H.rounds=v;renderHost()}};
+    oN.onclick=e=>{const v=+e.target.dataset.v; if(v){H.ncat=v;renderHost()}};
     oT.onclick=e=>{const v=+e.target.dataset.v; if(v){H.lim=v;renderHost()}};
     oC.onclick=e=>{const c=e.target.dataset.c; if(!c) return; H.cats=H.cats.includes(c)?H.cats.filter(x=>x!==c):[...H.cats,c]; if(!H.cats.length) H.cats=[c]; renderHost()};
     return;
@@ -410,32 +481,37 @@ function renderHost(){
   if(H.phase==='end'){
     const r=ranked(), h=['62%','80%','48%'], ord=[1,0,2], cls=['c2','c1','c0'];
     app.innerHTML=`<div class="wrap"><div class="top"><h2 style="font-size:clamp(32px,4vw,52px)">🏆 Endergebnis</h2><div style="display:flex;gap:10px"><button class="ghost" id="lb">Zur Lobby</button><button class="btn" id="ag">Nochmal</button></div></div>
-      <div class="podium" style="height:min(40vh,320px)">${ord.filter(i=>r[i]).map(i=>`<div class="${cls[ord.indexOf(i)]}" style="height:${h[ord.indexOf(i)]}">${i+1}.<br>${esc(r[i].name)}<br><small>${r[i].score}</small></div>`).join('')}</div>
-      <div class="board">${r.slice(3).map((p,i)=>`<div class="row"><span class="pos">${i+4}</span>${esc(p.name)}<span class="pt">${p.score}</span></div>`).join('')}</div></div>`;
-    ag.onclick=startGame; lb.onclick=()=>{H.phase='lobby';for(const[k,p]of H.players)if(!p.on)H.players.delete(k);renderHost();hostEmit()};
+      <div class="podium" style="height:min(40vh,320px)">${ord.filter(i=>r[i]).map(i=>`<div class="${cls[ord.indexOf(i)]}" style="height:${h[ord.indexOf(i)]}">${i+1}.<br><span style="font-size:1.6em">${avOf(r[i].av)}</span><br>${esc(r[i].name)}<br><small>${r[i].score}</small></div>`).join('')}</div>
+      <div class="board">${r.slice(3).map((p,i)=>`<div class="row"><span class="pos">${i+4}</span>${avOf(p.av)} ${esc(p.name)}<span class="pt">${p.score}</span></div>`).join('')}</div></div>`;
+    ag.onclick=startGame; lb.onclick=()=>{H.phase='lobby';H.board=[];for(const[k,p]of H.players)if(!p.on)H.players.delete(k);renderHost();hostEmit()};
     ag.focus(); return;
   }
-  const rev=H.phase==='reveal';
+  if(H.phase==='board'){
+    app.innerHTML=`<div class="wrap" style="flex:1;display:flex;flex-direction:column">
+      <div class="qhead"><span>${fullBtn()}</span><span id="secs"></span></div>
+      <div class="ban turn">🎯 <b>${esc(nm(H.active))}</b> wählt ein Feld</div>
+      <div class="split" style="margin-top:14px;grid-template-columns:minmax(0,3fr) minmax(0,1fr)">${boardHTML(boardInfo(H.board),false)}${scoreList()}</div>
+      <div class="bar" style="margin-top:12px"><div id="tb"></div></div></div>`;
+    bindFull(); hostTimer(PICK_S); return;
+  }
+  const q=H.cur.q, rev=H.phase==='reveal';
   let ban='';
   if(H.phase==='turn') ban=`<div class="ban turn">🎯 <b>${esc(nm(H.active))}</b> ist dran</div>`;
   if(H.phase==='buzz') ban=`<div class="ban hot">❌ ${esc(H.wrong?.n)} lag falsch – jetzt BUZZERN!</div>`;
   if(H.phase==='steal') ban=`<div class="ban turn">🔔 <b>${esc(nm(H.active))}</b> hat gebuzzert!</div>`;
-  if(rev) ban=H.res?`<div class="ban good">✓ ${esc(H.res.n)} ${H.res.steal?'klaut die Punkte':'hat recht'}: +${H.res.g}</div>`:`<div class="ban">Keiner hatte es richtig</div>`;
+  if(rev) ban=H.res?`<div class="ban good">✓ ${esc(H.res.n)} ${H.res.steal?'klaut':'holt'} +${H.res.g}</div>`:`<div class="ban">Keiner hatte es richtig</div>`;
   app.innerHTML=`<div class="wrap" style="flex:1;display:flex;flex-direction:column">
-    <div class="qhead"><span>${esc(q.cat)} · Frage ${H.qi+1}/${H.qs.length}</span><span id="secs"></span></div>
+    <div class="qhead"><span>${esc(q.cat)} · <b style="color:var(--acc)">${H.cur.v}</b></span><span id="secs"></span></div>
     ${ban}
     <div class="question">${esc(q.q)}</div>
     ${H.end?'<div class="bar"><div id="tb"></div></div>':''}
     <div class="split" style="margin-top:16px">
       <div class="answers" style="margin:0">${q.a.map((t,i)=>{const x=H.struck.includes(i); const cl=rev?(i===q.c?'ok':'dim'):(x?'dim x':'');
         return `<div class="ans c${i} ${cl}"><span class="s">${rev&&i===q.c?'✓':x?'✕':SH[i]}</span>${esc(t)}</div>`}).join('')}</div>
-      <div class="board">${ranked().slice(0,6).map((p,i)=>`<div class="row ${p.peer===H.active?'me':''}"><span class="pos">${i+1}</span>${esc(p.name)}<span class="pt">${p.score}</span></div>`).join('')}
-        ${rev?`<button class="btn" id="nx" style="margin-top:8px">Weiter ▶</button>`:''}</div>
+      <div>${scoreList()}${rev?`<button class="btn" id="nx" style="margin-top:8px;width:100%">Weiter ▶</button>`:''}</div>
     </div></div>`;
-  if(rev){ nx.onclick=nextQ; nx.focus() }
-  if(H.end){ const tot=H.phase==='buzz'?BUZZ_S:H.phase==='steal'?STEAL_S:H.phase==='turn'?H.lim:7;
-    const loop=()=>{const tb=document.getElementById('tb'); if(!tb) return; const left=Math.max(0,H.end-Date.now());
-      tb.style.width=(left/(tot*10))+'%'; secs.textContent=Math.ceil(left/1000)+' s'; tick=requestAnimationFrame(loop)}; loop() }
+  if(rev){ nx.onclick=()=>nextPick(H.res?.p); nx.focus() }
+  if(H.end) hostTimer(H.phase==='buzz'?BUZZ_S:H.phase==='steal'?STEAL_S:H.phase==='turn'?H.lim:REV_S);
 }
 
 /* ---------- Mitspieler (Handy) ---------- */
@@ -444,12 +520,15 @@ function joinForm(err){
   screen='join';
   app.innerHTML=`<div class="phone"><button class="back" id="bk" style="align-self:flex-start">← Zurück</button>
     <div class="big" style="flex:0;margin:20px 0"><h2>Mitspielen</h2><p class="mut" style="margin:0">Den Code siehst du auf dem Fernseher.</p></div>
-    <form id="f"><label class="lbl" for="nmi">Dein Name</label><input id="nmi" maxlength="16" autocomplete="nickname" value="${esc(mem.name)}" required>
+    <form id="f"><div class="lbl">Dein Avatar</div>
+    <div class="avs" id="avs">${AV.map((a,i)=>`<button type="button" data-a="${i}" aria-pressed="${i===mem.av}" aria-label="Avatar ${i+1}">${a}</button>`).join('')}</div>
+    <label class="lbl" for="nmi">Dein Name</label><input id="nmi" maxlength="16" autocomplete="nickname" value="${esc(mem.name)}" required>
     <label class="lbl" for="cd">Spiel-Code</label><input id="cd" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" value="${esc(mem.code)}" required style="letter-spacing:.3em;font-size:28px;text-align:center">
     ${typeof err==='string'?`<p class="warn">${esc(err)}</p>`:''}
     <button class="btn" style="margin-top:8px">Beitreten</button></form></div>`;
   bk.onclick=home;
-  f.onsubmit=e=>{e.preventDefault(); mem.name=clean(nmi.value); mem.code=cd.value.replace(/\D/g,'').slice(0,4); if(mem.code.length!==4) return joinForm('Der Code hat 4 Ziffern.'); store.set('qd-name',mem.name); store.set('qd-code',mem.code); join()};
+  avs.onclick=e=>{const b=e.target.closest('button'); if(!b) return; mem.name=nmi.value; mem.av=+b.dataset.a; avs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+  f.onsubmit=e=>{e.preventDefault(); mem.name=clean(nmi.value); store.set('qd-av',String(mem.av)); mem.code=cd.value.replace(/\D/g,'').slice(0,4); if(mem.code.length!==4) return joinForm('Der Code hat 4 Ziffern.'); store.set('qd-name',mem.name); store.set('qd-code',mem.code); join()};
 }
 async function join(){
   screen='player'; connecting('Verbinde…'); wake();
@@ -466,7 +545,7 @@ function retry(){ if(!P||P.rt) return; P.rt=setTimeout(()=>{ if(P){ P.rt=null; c
 function connectHost(){
   if(!P) return;
   const c=P.peer.connect(PFX+mem.code,{reliable:true});
-  c.on('open',()=>{ if(!P) return c.close(); if(P.conn&&P.conn!==c) try{P.conn.close()}catch{}; P.conn=c; P.ok=true; c.send({t:'hello',pid,name:mem.name}) });
+  c.on('open',()=>{ if(!P) return c.close(); if(P.conn&&P.conn!==c) try{P.conn.close()}catch{}; P.conn=c; P.ok=true; c.send({t:'hello',pid,name:mem.name,av:mem.av}) });
   c.on('data',d=>{ if(!P||c!==P.conn||!d||d.code!==mem.code) return; P.seen=Date.now(); onState(d) });
   c.on('close',()=>{ if(P&&c===P.conn) retry() });
   c.on('error',()=>{ if(P&&c===P.conn) retry() });
@@ -477,7 +556,7 @@ function onState(d){
   const prev=P.st; P.st=d;
   if(!prev||prev.step!==d.step||prev.gid!==d.gid) P.end=Date.now()+(+d.left||0);
   const key=[d.gid,d.phase,d.step,d.phase==='lobby'?d.count:''].join('|');
-  if(key!==P.key){ P.key=key; renderPlayer(); if(d.active===pid&&(d.phase==='turn'||d.phase==='steal')) buzzFx() }
+  if(key!==P.key){ P.key=key; renderPlayer(); if(d.active===pid&&['board','turn','steal'].includes(d.phase)) buzzFx() }
 }
 function buzzFx(){ try{navigator.vibrate?.([60,40,60])}catch{} }
 function answer(i){
@@ -488,40 +567,49 @@ function buzz(){
   const d=P?.st; if(!d||d.phase!=='buzz'||P.sent===d.step||(d.excl||[]).includes(pid)) return;
   P.sent=d.step; send({t:'buzz',step:d.step}); buzzFx(); renderPlayer();
 }
+function pickTile(c,l){
+  const d=P?.st; if(!d||d.phase!=='board'||d.active!==pid||P.sent===d.step) return;
+  P.sent=d.step; send({t:'pick',step:d.step,c,l}); renderPlayer();
+}
 function renderPlayer(){
   stopTick(); if(!P) return;
-  const d=P.st, me=myPeer();
+  const d=P.st, me=pid;
   const i=(d?.players||[]).findIndex(p=>p.p===me), mine=i<0?null:d.players[i];
-  const head=`<div class="score"><div><b>${esc(mem.name)}</b><br><span class="mut">${mine?'Platz '+(i+1)+' von '+d.players.length:''}</span></div><div class="pts">${mine?mine.s:0}<small> Punkte</small></div></div>
+  const head=`<div class="score"><div class="me-av">${avOf(mem.av)}</div><div style="flex:1"><b>${esc(mem.name)}</b><br><span class="mut">${mine?'Platz '+(i+1)+' von '+d.players.length:''}</span></div><div class="pts">${mine?mine.s:0}<small> Punkte</small></div></div>
     <p class="warn" id="wait" ${!d||Date.now()-P.seen>6000?'':'hidden'}>Warte auf den Fernseher … stimmt der Code ${esc(mem.code)}?</p>`;
   const sent=d&&P.sent===d.step;
   const pad=()=>`<div class="pad ${sent?'sent':''}" id="pad">${(d.a||[]).map((t,k)=>{const x=(d.struck||[]).includes(k);
     return `<button class="c${k}" data-i="${k}" ${x?'disabled style="opacity:.15"':''}><span class="s">${x?'✕':SH[k]}</span>${esc(t)}</button>`}).join('')}</div>`;
   const timer=`<p class="mut" style="text-align:center;margin:0" id="ps"></p>`;
+  const qline=d?.q?`<div class="pq"><span>${esc(d.cat)} · ${d.v}</span>${esc(d.q)}</div>`:'';
   let body='';
   if(!d||d.phase==='lobby') body=`<div class="big"><h2>Du bist drin! 🎉</h2><p class="mut">Schau auf den Fernseher. Gleich geht’s los.</p></div>`;
+  else if(d.phase==='board'){
+    if(d.active===me&&!sent) body=`<div class="ban turn">🎯 Du wählst! Tippe auf ein Feld.</div><div id="pb">${boardHTML(d.board,true,'')}</div>${timer}`;
+    else body=`<div class="ban">${d.active===me?'Feld gewählt…':esc(d.activeName)+' wählt ein Feld…'}</div>${boardHTML(d.board,false)}<p class="mut" style="text-align:center">Mach dich bereit zum Buzzern!</p>`;
+  }
   else if(d.phase==='turn'||d.phase==='steal'){
-    if(d.active===me) body=`<div class="ban turn">${d.phase==='turn'?'🎯 Du bist dran!':'🔔 Du hast gebuzzert – antworte!'}</div>${sent?'<div class="big"><h2>Antwort gesendet…</h2></div>':pad()}${timer}`;
-    else body=`<div class="big"><p class="mut" style="margin:0">${d.phase==='turn'?'Dran ist':'Gebuzzert hat'}</p><h2>${esc(d.activeName)}</h2>
+    if(d.active===me) body=`<div class="ban turn">${d.phase==='turn'?'🎯 Du bist dran!':'🔔 Du hast gebuzzert – antworte!'}</div>${qline}${sent?'<div class="big"><h2>Antwort gesendet…</h2></div>':pad()}${timer}`;
+    else body=`${qline}<div class="big"><p class="mut" style="margin:0">${d.phase==='turn'?'Dran ist':'Gebuzzert hat'}</p><h2>${esc(d.activeName)}</h2>
       <button class="buzz" disabled>BUZZER</button><p class="mut">${d.phase==='turn'?'Wenn die Antwort falsch ist, darfst du buzzern.':'Zu langsam – warte ab.'}</p></div>`;
   } else if(d.phase==='buzz'){
     const out=(d.excl||[]).includes(me);
-    body=`<div class="big"><p style="margin:0;font-weight:800">${esc(d.wrong?.n)} lag falsch!</p>
+    body=`${qline}<div class="big"><p style="margin:0;font-weight:800">${esc(d.wrong?.n)} lag falsch!</p>
       ${out?'<button class="buzz" disabled>GESPERRT</button><p class="mut">Du hast bei dieser Frage schon geantwortet.</p>'
         :sent?'<button class="buzz" disabled>GEBUZZERT</button><p class="mut">Warte, wer der Schnellste war…</p>'
-        :'<button class="buzz" id="bz">BUZZ!</button>'}${timer}</div>`;
+        :`<button class="buzz" id="bz">BUZZ!</button><p class="mut">Richtig: +${d.v} · Falsch: −${d.v/2}</p>`}${timer}</div>`;
   } else if(d.phase==='reveal'){
-    const r=d.res, my=r&&r.p===me, wr=d.wrong;
+    const r=d.res, my=r&&r.p===me;
     body=`<div class="res ${my?'okbg':''}" style="${my?'':'background:var(--bg2)'}"><h2>${my?'+'+r.g+' Punkte!':r?esc(r.n)+' holt +'+r.g:'Keiner hatte es'}</h2>
-      ${wr&&wr.g&&!my&&P.sent===d.step-1?'':''}
       <p style="margin:8px 0 0">Richtig war: <b>${esc(d.a?.[d.c])}</b></p></div>
-      <div class="big"><p class="mut">Gleich kommt die nächste Frage.</p></div>`;
+      <div class="big"><p class="mut">${my?'Du wählst gleich das nächste Feld!':'Gleich geht’s weiter.'}</p></div>`;
   } else if(d.phase==='end'){
     body=`<div class="big"><h2>${mine?(i===0?'🏆 Du hast gewonnen!':'Platz '+(i+1)):'Spiel vorbei'}</h2><p class="mut">Der Fernseher kann eine neue Runde starten.</p></div>`;
   }
   app.innerHTML=`<div class="phone">${head}${body}<button class="back" id="bk" style="align-self:center">Spiel verlassen</button></div>`;
   bk.onclick=home;
   const pd=document.getElementById('pad'); if(pd) pd.onclick=e=>{const b=e.target.closest('button'); if(b&&!b.disabled) answer(+b.dataset.i)};
+  const pb=document.getElementById('pb'); if(pb) pb.onclick=e=>{const b=e.target.closest('button'); if(b) pickTile(+b.dataset.c,+b.dataset.l)};
   const bz=document.getElementById('bz'); if(bz) bz.onpointerdown=e=>{e.preventDefault(); buzz()};
   const loop=()=>{const ps=document.getElementById('ps'); if(!ps) return; ps.textContent=Math.max(0,Math.ceil((P.end-Date.now())/1000))+' s'; tick=requestAnimationFrame(loop)}; loop();
 }
@@ -534,18 +622,18 @@ function leaveAll(){
   try{wl?.release()}catch{}; wl=null;
 }
 
-/* ---------- Duell zu zweit (ein Gerät, gleiche Regeln) ---------- */
-let D=null, dset={a:'Spieler 1',b:'Spieler 2',n:10,lim:15,side:false};
+/* ---------- Duell zu zweit (ein Gerät) ---------- */
+let D=null, dset={a:'Spieler 1',b:'Spieler 2',ncat:5,lim:15,side:false};
 function duelSetup(){
   leaveAll(); screen='duel';
   const opt=(id,vals,cur,suf)=>`<div class="opt" id="${id}">${vals.map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===cur}">${v}${suf}</button>`).join('')}</div>`;
   app.innerHTML=`<div class="phone"><button class="back" id="bk" style="align-self:flex-start">← Zurück</button>
     <h2 style="font-size:34px">Duell zu zweit</h2>
-    <p class="mut" style="margin:0">Ein Gerät, kein Spielleiter. Ihr seid abwechselnd dran. Liegt einer falsch, kann der andere buzzern und die Punkte klauen.</p>
+    <p class="mut" style="margin:0">Ein Gerät, kein Spielleiter. Wer dran ist, wählt ein Feld. Liegt er falsch, kann der andere buzzern und die Punkte klauen.</p>
     <form id="f">
       <label class="lbl" for="na">Spieler 1</label><input id="na" maxlength="16" value="${esc(dset.a)}">
       <label class="lbl" for="nb">Spieler 2</label><input id="nb" maxlength="16" value="${esc(dset.b)}">
-      <div class="lbl">Fragen insgesamt</div>${opt('oN',[6,10,16],dset.n,'')}
+      <div class="lbl">Kategorien auf der Tafel</div>${opt('oN',[3,4,5,6],dset.ncat,'')}
       <div class="lbl">Zeit zum Antworten</div>${opt('oT',[10,15,20],dset.lim,' s')}
       <div class="lbl">Aufstellung</div>
       <div class="opt" id="oL"><button type="button" data-l="0" aria-pressed="${!dset.side}">Gegenüber (Handy flach hinlegen)</button><button type="button" data-l="1" aria-pressed="${dset.side}">Nebeneinander (Tablet/TV)</button></div>
@@ -554,31 +642,32 @@ function duelSetup(){
     </form></div>`;
   bk.onclick=home;
   const keep=()=>{dset.a=clean(na.value);dset.b=clean(nb.value)};
-  oN.onclick=e=>{const v=+e.target.dataset.v; if(v){keep();dset.n=v;duelSetup()}};
+  oN.onclick=e=>{const v=+e.target.dataset.v; if(v){keep();dset.ncat=v;duelSetup()}};
   oT.onclick=e=>{const v=+e.target.dataset.v; if(v){keep();dset.lim=v;duelSetup()}};
   oL.onclick=e=>{const l=e.target.dataset.l; if(l){keep();dset.side=l==='1';duelSetup()}};
   f.onsubmit=e=>{e.preventDefault(); keep(); duelStart()};
 }
-function duelStart(){ D={qs:deck(dset.n,CATS),qi:-1,score:[0,0],phase:'turn',active:0,struck:[],excl:[],end:0,to:null,res:null,wrong:null,first:Math.random()<.5?0:1}; duelNext() }
+function duelStart(){ D={board:makeBoard(CATS,dset.ncat),cur:null,score:[0,0],phase:'board',active:0,picker:Math.random()<.5?0:1,struck:[],excl:[],end:0,to:null,res:null,wrong:null}; dPhase('board',D.picker,0) }
 function dPhase(ph,active,secs){
   D.phase=ph; D.active=active; clearTimeout(D.to);
   D.end=secs?Date.now()+secs*1000:0; D.secs=secs;
-  if(secs) D.to=setTimeout(()=>{ if(!D) return; if(ph==='turn'||ph==='steal') duelJudge(-1); else if(ph==='buzz') dPhase('reveal',null,4); else duelNext() },secs*1000);
+  if(secs) D.to=setTimeout(()=>{ if(!D) return; if(ph==='turn'||ph==='steal') duelJudge(-1); else if(ph==='buzz') dPhase('reveal',null,4); else if(ph==='reveal') duelNext() },secs*1000);
   duelRender();
 }
 function duelNext(){
-  D.qi++; D.struck=[]; D.excl=[]; D.res=null; D.wrong=null;
-  if(D.qi>=D.qs.length){ D.phase='end'; return duelRender() }
-  dPhase('turn',(D.first+D.qi)%2,dset.lim);
+  D.cur=null; D.struck=[]; D.excl=[]; D.wrong=null;
+  if(!D.board.some(b=>b.tiles.some(t=>!t.used))){ D.phase='end'; return duelRender() }
+  D.picker=D.res?D.res.p:1-D.picker; D.res=null;
+  dPhase('board',D.picker,0);
 }
+function duelPick(c,l){ const t=D?.board[c]?.tiles[l]; if(!t||t.used||D.phase!=='board') return; t.used=true; D.cur=t; dPhase('turn',D.picker,dset.lim) }
 function duelJudge(a){
-  const q=D.qs[D.qi], p=D.active, steal=D.phase==='steal';
-  if(a===q.c){ const g=steal?PT.steal:PT.turn; D.score[p]+=g; D.res={p,g,steal}; return dPhase('reveal',null,4) }
+  const q=D.cur.q, v=D.cur.v, p=D.active, steal=D.phase==='steal';
+  if(a===q.c){ D.score[p]+=v; D.res={p,g:v,steal}; return dPhase('reveal',null,4) }
   if(a>=0) D.struck.push(a);
-  if(steal) D.score[p]+=PT.miss;
+  if(steal) D.score[p]-=v/2;
   D.excl.push(p); D.wrong={p,steal};
-  const other=1-p;
-  if(!D.excl.includes(other)&&4-D.struck.length>1) dPhase('buzz',null,BUZZ_S); else dPhase('reveal',null,4);
+  if(!D.excl.includes(1-p)&&4-D.struck.length>1) dPhase('buzz',null,BUZZ_S); else dPhase('reveal',null,4);
 }
 function duelAnswer(p,i){ if(D&&(D.phase==='turn'||D.phase==='steal')&&D.active===p&&!D.struck.includes(i)) duelJudge(i) }
 function duelBuzz(p){ if(D&&D.phase==='buzz'&&!D.excl.includes(p)) dPhase('steal',p,STEAL_S) }
@@ -592,7 +681,14 @@ function duelRender(){
       <div style="display:flex;gap:10px"><button class="ghost" id="st">Einstellungen</button><button class="btn" id="ag">Revanche</button></div></div></div>`;
     ag.onclick=duelStart; st.onclick=duelSetup; return;
   }
-  const q=D.qs[D.qi], rev=D.phase==='reveal';
+  if(D.phase==='board'){
+    app.innerHTML=`<div class="wrap" style="flex:1;display:flex;flex-direction:column;gap:12px">
+      <div class="top" style="margin:0"><button class="back" id="dx">✕ Beenden</button><span><b>${esc(names[0])}</b> ${D.score[0]} · <b>${esc(names[1])}</b> ${D.score[1]}</span></div>
+      <div class="ban turn">🎯 ${esc(names[D.picker])} wählt ein Feld</div>
+      <div id="pb">${boardHTML(boardInfo(D.board),true,'')}</div></div>`;
+    dx.onclick=duelSetup; pb.onclick=e=>{const b=e.target.closest('button'); if(b) duelPick(+b.dataset.c,+b.dataset.l)}; return;
+  }
+  const q=D.cur.q, rev=D.phase==='reveal';
   const half=p=>{
     let mid='', st='';
     const grid=(on)=>`<div class="grid" data-p="${p}">${q.a.map((t,i)=>{const x=D.struck.includes(i);
@@ -600,12 +696,12 @@ function duelRender(){
       return `<button class="c${i} ${rev&&i===q.c?'ok':''}" data-i="${i}" style="${sty}" ${!on||x?'disabled':''}><span>${x?'✕':SH[i]}</span>${esc(t)}</button>`}).join('')}</div>`;
     if(rev){ mid=grid(false); st=D.res?(D.res.p===p?`+${D.res.g} Punkte!`:`${esc(names[D.res.p])} holt +${D.res.g}`):'Keiner hatte es' }
     else if((D.phase==='turn'||D.phase==='steal')&&D.active===p){ mid=grid(true); st=D.phase==='turn'?'🎯 Du bist dran!':'🔔 Antworte!' }
-    else if(D.phase==='buzz'&&!D.excl.includes(p)){ mid=`<div class="bzw"><button class="buzz" data-b="${p}">BUZZ!</button></div>`; st=`${esc(names[1-p])} lag falsch!` }
+    else if(D.phase==='buzz'&&!D.excl.includes(p)){ mid=`<div class="bzw"><button class="buzz" data-b="${p}">BUZZ!</button></div>`; st=`${esc(names[1-p])} lag falsch! +${D.cur.v} / −${D.cur.v/2}` }
     else { mid=grid(false); st=D.phase==='buzz'?'Gesperrt – der andere darf buzzern':D.phase==='turn'?`${esc(names[1-p])} ist dran – Buzzer bereit halten`:`${esc(names[1-p])} hat gebuzzert` }
     return `<div class="half h${p}"><div class="who"><span>${esc(names[p])}</span><span>${D.score[p]}</span></div>
-      <div class="qq">${esc(q.q)}</div>${mid}<div class="st">${st}</div></div>`};
+      <div class="qq"><small style="display:block;color:#5b4b9a;font-size:.7em">${esc(q.cat)} · ${D.cur.v}</small>${esc(q.q)}</div>${mid}<div class="st">${st}</div></div>`};
   app.innerHTML=`<div class="duel ${dset.side?'side':''}">${half(0)}
-    <div class="mid"><button id="dx" aria-label="Duell beenden">✕</button><div class="bar"><div id="db"></div></div><b style="font-size:14px">${D.qi+1}/${D.qs.length}</b></div>
+    <div class="mid"><button id="dx" aria-label="Duell beenden">✕</button><div class="bar"><div id="db"></div></div><b style="font-size:14px">${D.cur.v}</b></div>
     ${half(1)}</div>`;
   dx.onclick=duelSetup;
   app.querySelectorAll('.grid').forEach(g=>g.onpointerdown=e=>{const b=e.target.closest('button'); if(b&&!b.disabled){e.preventDefault(); duelAnswer(+g.dataset.p,+b.dataset.i)}});
@@ -618,12 +714,12 @@ function duelRender(){
 addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT') return;
   const k=e.key.toLowerCase();
-  if(D&&D.phase!=='end'){ const k1='1234'.indexOf(k), k2='7890'.indexOf(k);
+  if(D&&D.phase!=='end'&&D.phase!=='board'){ const k1='1234'.indexOf(k), k2='7890'.indexOf(k);
     if(k1>=0) duelAnswer(0,k1); if(k2>=0) duelAnswer(1,k2); if(k==='q') duelBuzz(0); if(k==='p') duelBuzz(1); return }
   if(P&&P.st){ const n='1234'.indexOf(k); if(n>=0) answer(n); if(k===' '){e.preventDefault(); buzz()} return }
   if(H&&(k==='enter'||k===' ')&&document.activeElement===document.body){
     e.preventDefault();
-    if(H.phase==='lobby') startGame(); else if(H.phase==='reveal') nextQ();
+    if(H.phase==='lobby') startGame(); else if(H.phase==='reveal') nextPick(H.res?.p);
   }
 });
 
