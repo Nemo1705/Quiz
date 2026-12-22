@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz-Duell Party</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -143,6 +144,10 @@ button.jt:hover,button.jt:focus-visible{background:#3a2588}
 .avs button{font-size:30px;min-height:56px;padding:4px;background:#ffffff14;border-radius:14px;font-weight:400}
 .avs button[aria-pressed=true]{background:var(--acc);outline:3px solid #fff}
 .score{gap:12px}.me-av{font-size:44px;line-height:1}
+
+.joinrow{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.qr{background:#fff;padding:12px;border-radius:16px;line-height:0}
+.qr img,.qr canvas{width:clamp(150px,18vw,220px)!important;height:auto!important}
 </style>
 <script>
 {
@@ -458,7 +463,7 @@ function renderHost(){
     <div class="lobby">
       <div class="panel">
         <p class="mut" style="margin:0">Öffne diese Seite auf dem Handy → <b>Mitspielen</b> → Code:</p>
-        <div class="code">${H.code}</div>
+        <div class="joinrow"><div><div class="code">${H.code}</div><p class="mut" style="margin:6px 0 0">…oder einfach den QR-Code mit der Handy-Kamera scannen 📷</p></div><div class="qr" id="qr" aria-label="QR-Code zum Beitreten"></div></div>
         <h3 style="margin:22px 0 12px">${n} Spieler drin</h3>
         <div class="chips">${n?[...H.players.values()].map(p=>`<span class="chip">${avOf(p.av)} ${esc(p.name)}</span>`).join(''):'<span class="mut">Warte auf Mitspieler…</span>'}</div>
         <p class="note" style="margin-top:20px">${RULES}</p>
@@ -472,7 +477,7 @@ function renderHost(){
         <p class="note">Danach läuft alles von allein. Am besten sind alle im gleichen WLAN.</p>
       </div>
     </div></div>`;
-    bk.onclick=home; go.onclick=startGame; bindFull();
+    bk.onclick=home; go.onclick=startGame; bindFull(); drawQR();
     oN.onclick=e=>{const v=+e.target.dataset.v; if(v){H.ncat=v;renderHost()}};
     oT.onclick=e=>{const v=+e.target.dataset.v; if(v){H.lim=v;renderHost()}};
     oC.onclick=e=>{const c=e.target.dataset.c; if(!c) return; H.cats=H.cats.includes(c)?H.cats.filter(x=>x!==c):[...H.cats,c]; if(!H.cats.length) H.cats=[c]; renderHost()};
@@ -513,6 +518,11 @@ function renderHost(){
   if(rev){ nx.onclick=()=>nextPick(H.res?.p); nx.focus() }
   if(H.end) hostTimer(H.phase==='buzz'?BUZZ_S:H.phase==='steal'?STEAL_S:H.phase==='turn'?H.lim:REV_S);
 }
+
+function joinURL(){ return location.origin+location.pathname+'#'+H.code }
+function drawQR(){ const el=document.getElementById('qr'); if(!el) return;
+  if(!window.QRCode){ el.textContent=''; el.hidden=true; return }
+  try{ new QRCode(el,{text:joinURL(),width:220,height:220,colorDark:'#1a0e42',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M}) }catch{ el.hidden=true } }
 
 /* ---------- Mitspieler (Handy) ---------- */
 let P=null;
@@ -724,7 +734,8 @@ addEventListener('keydown',e=>{
 });
 
 /* ---------- Start ---------- */
-home();
+const hc=(location.hash.match(/^#(\d{4})$/)||[])[1];
+if(hc){ mem.code=hc; try{history.replaceState(null,'',location.pathname)}catch{}; joinForm() } else home();
 }
 </script>
 </body>
